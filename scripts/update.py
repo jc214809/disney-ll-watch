@@ -117,6 +117,21 @@ def item_key(item):
     return f'{item["date"]}|{item["park"]}|{item["ride"]}'
 
 
+def carry_over_state(config, old_state, new_state, errors):
+    """Keep the last known status for park-months whose fetch failed.
+
+    Otherwise they drop out of state.json and the next good run treats them as
+    new, silently losing any availability change made during the gap.
+    """
+    failed = {(e["park"], e["month"]) for e in errors if "month" in e}
+    merged = dict(new_state)
+    for key, value in old_state.items():
+        day, park, _ride = key.split("|", 2)
+        if (park, day[:7]) in failed and config["trip_start"] <= day <= config["trip_end"]:
+            merged.setdefault(key, value)
+    return merged
+
+
 def send_pushover(title, message):
     token = os.environ.get("PUSHOVER_APP_TOKEN")
     user = os.environ.get("PUSHOVER_USER_KEY")
@@ -274,7 +289,7 @@ def main():
         for item in items
     }
 
-    write_json(STATE_PATH, new_state)
+    write_json(STATE_PATH, carry_over_state(config, old_state, new_state, errors))
     write_json(DATA_PATH, {
         "updated_at": datetime.utcnow().isoformat(timespec="seconds") + "Z",
         "trip_start": config.get("trip_start"),
