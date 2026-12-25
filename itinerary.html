@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Today's Itinerary</title>
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Itinerary">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
@@ -139,7 +142,7 @@ nav a.active { color: #e2e8f0; background: rgba(99, 155, 255, 0.15); border-colo
 
 <script src="itinerary-filter.js"></script>
 <script>
-const { isSpecialShowtime, isVisible } = ItineraryFilter;
+const { isSpecialShowtime, isVisible, timeLabel } = ItineraryFilter;
 const API = 'https://api.themeparks.wiki/v1/entity';
 const TZ = 'America/New_York'; // all four WDW parks
 const FALLBACK_PARKS = [
@@ -168,14 +171,6 @@ function parkToday() {
     return new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date()); // YYYY-MM-DD
 }
 
-// "2026-10-24T14:30:00-04:00" -> "2:30 PM" (park-local clock time, independent of viewer timezone)
-function clock(iso) {
-    const m = /T(\d{2}):(\d{2})/.exec(iso);
-    if (!m) return null;
-    const h = +m[1];
-    return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
-}
-
 // Sorting key for "HH:MM" strings kept alongside the display time.
 function ingest(parkName, liveData) {
     for (const show of liveData) {
@@ -183,10 +178,9 @@ function ingest(parkName, liveData) {
         const meet = isMeet(show);
         if (show.entityType !== 'SHOW' && !meet) continue;
         for (const st of show.showtimes) {
-            if (st.type === 'Operating') continue; // operating hours, not a performance
             const date = (st.startTime || '').slice(0, 10);
             if (!days.includes(date)) continue;
-            const time = clock(st.startTime);
+            const time = timeLabel(st);
             if (!time) continue;
             const key = (st.startTime.slice(11, 16));
             const list = ((schedule[date] ??= {})[parkName] ??= []);

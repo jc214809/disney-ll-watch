@@ -14,8 +14,9 @@ Static dashboard for Walt Disney World Individual Lightning Lane (ILL) availabil
 - `scripts/update.py` — pulls ThemeParks schedule API, diffs against `state.json`, sends Pushover alerts, writes `data.json`.
 - `.github/workflows/update.yml` — `workflow_dispatch` only; triggered by external cron via the GitHub API. Pushes `data.json`/`state.json` to the orphan `data` branch (force push).
 - `worker/` — Cloudflare Worker WebSocket proxy (adds `X-API-Key`). Only used when `USE_WEBSOCKET = true`.
-- `itinerary.html` — Today's Itinerary page (showtimes per park from the live feed). Hides meets and shows with >2 times unless the toggle is on; party-night performances (showtime type `Special Ticketed Event`, e.g. Mickey's Very Merry Christmas Party) are always shown and tagged "Party".
-- `itinerary-filter.js` — pure visibility rule for the itinerary page (browser global `ItineraryFilter`, also `require`-able by Node tests).
+- `itinerary.html` — Today's Itinerary page (showtimes per park from the live feed). Hides meets and shows with >2 times unless the toggle is on; party-night performances (showtime type `Special Ticketed Event`, e.g. Mickey's Very Merry Christmas Party) are always shown and tagged "Party". `Operating` entries (meets, roaming shows like Merry Menagerie) display as a start–end window.
+- `icons/apple-touch-icon.png` — iOS Home Screen icon (180px, no alpha), linked from every HTML page. `icons/*.svg` are the park icons.
+- `itinerary-filter.js` — pure visibility and time-label rules for the itinerary page (browser global `ItineraryFilter`, also `require`-able by Node tests).
 - `tests/test_update.py` — pytest suite for `scripts/update.py` (network and Pushover mocked).
 
 ## Key patterns / gotchas
