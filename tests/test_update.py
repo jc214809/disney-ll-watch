@@ -337,3 +337,27 @@ def test_main_skips_down_check_outside_trip_and_resets_baseline(monkeypatch, tmp
 def test_main_fails_without_config(monkeypatch, tmp_path):
     monkeypatch.setattr(update, "CONFIG_PATH", tmp_path / "missing.json")
     assert update.main() == 1
+
+
+def test_failed_park_month_keeps_old_state_so_change_still_alerts():
+    config = {"trip_start": "2026-12-24", "trip_end": "2026-12-29"}
+    old = {
+        "2026-12-25|EPCOT|Ride A": {"available": True},
+        "2026-12-25|Magic Kingdom|Ride B": {"available": True},
+        "2026-12-01|EPCOT|Ride A": {"available": True},  # before the trip: dropped
+    }
+    errors = [{"park": "EPCOT", "month": "2026-12", "error": "timeout"}, {"pushover": {}, "error": "x"}]
+
+    state = update.carry_over_state(config, old, {}, errors)
+
+    assert state == {"2026-12-25|EPCOT|Ride A": {"available": True}}
+    item = {"date": "2026-12-25", "park": "EPCOT", "ride": "Ride A", "available": False}
+    assert [a["title"] for a in update.build_alerts(config, [item], state)] == ["Lightning Lane Sold Out"]
+
+
+def test_carry_over_never_overwrites_fresh_state():
+    config = {"trip_start": "2026-12-24", "trip_end": "2026-12-29"}
+    key = "2026-12-25|EPCOT|Ride A"
+    errors = [{"park": "EPCOT", "month": "2026-12", "error": "timeout"}]
+    state = update.carry_over_state(config, {key: {"available": True}}, {key: {"available": False}}, errors)
+    assert state[key] == {"available": False}

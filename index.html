@@ -341,9 +341,11 @@ td:last-child {
 <div id="errors"></div>
 <div id="content"></div>
 
+<script src="schedule-data.js"></script>
 <script>
-const TODAY = new Date().toISOString().slice(0, 10);
-const TOMORROW = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+const { parkDate, groupFuture } = ScheduleData;
+const TODAY = parkDate();
+const TOMORROW = parkDate(1);
 
 const ILL_ATTRACTIONS = [
     { name: 'TRON Lightcycle / Run',                  park: 'Magic Kingdom',    id: '5a43d1a7-ad53-4d25-abfe-25625f0da304' },
@@ -596,32 +598,34 @@ function connectWebSocket() {
     };
 }
 
-async function init() {
+// Future dates come from data.json. A failure here must not take down the live Today tab.
+async function loadSchedule() {
+    const updatedEl = document.getElementById('updated');
+    const errorsEl = document.getElementById('errors');
     try {
-        // Load static data.json for future dates
-        const dataRes = await fetch(
+        const res = await fetch(
             `https://raw.githubusercontent.com/jc214809/disney-ll-watch/data/data.json?v=${Date.now()}`
         );
-        const data = await dataRes.json();
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
 
-        const updatedDate = new Date(data.updated_at);
-        document.getElementById('updated').innerText =
-            `Schedule updated: ${updatedDate.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`;
+        staticGrouped = groupFuture(data.items, TODAY, parkDate(6)); // cap at 6 days ahead
+        updatedEl.innerText =
+            `Schedule updated: ${new Date(data.updated_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}`;
 
         if (data.errors?.length) {
-            document.getElementById('errors').innerHTML =
-                data.errors.map(e => `<div class="error">${e.park}: ${e.error}</div>`).join('');
+            errorsEl.innerHTML = data.errors.map(e => `<div class="error">${e.park}: ${e.error}</div>`).join('');
         }
+    } catch (err) {
+        console.warn('Failed to load schedule data:', err);
+        updatedEl.innerText = 'Schedule unavailable';
+        errorsEl.innerHTML = '<div class="error">Could not load future dates. Reload to try again.</div>';
+    }
+}
 
-        const SIX_DAYS_OUT = new Date(Date.now() + 6 * 86400000).toISOString().slice(0, 10);
-
-        data.items.forEach(item => {
-            if (item.date <= TODAY) return; // today handled live
-            if (item.date > SIX_DAYS_OUT) return; // cap at 6 days ahead
-            if (!staticGrouped[item.date]) staticGrouped[item.date] = {};
-            if (!staticGrouped[item.date][item.park]) staticGrouped[item.date][item.park] = [];
-            staticGrouped[item.date][item.park].push(item);
-        });
+async function init() {
+    try {
+        await loadSchedule();
 
         // Today always first (live), then up to 6 future dates
         dates = [TODAY, ...Object.keys(staticGrouped).sort()];
