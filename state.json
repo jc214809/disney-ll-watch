@@ -1,0 +1,182 @@
+{
+  "2026-12-24|Animal Kingdom|Avatar Flight of Passage": {
+    "available": true,
+    "price_amount": 2000,
+    "price_formatted": "$20.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-24|EPCOT|Guardians of the Galaxy: Cosmic Rewind": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-24|Hollywood Studios|Star Wars: Rise of the Resistance": {
+    "available": true,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-24|Magic Kingdom|Seven Dwarfs Mine Train": {
+    "available": true,
+    "price_amount": 1800,
+    "price_formatted": "$18.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-24|Magic Kingdom|TRON Lightcycle / Run": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-25|Animal Kingdom|Avatar Flight of Passage": {
+    "available": true,
+    "price_amount": 2000,
+    "price_formatted": "$20.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-25|EPCOT|Guardians of the Galaxy: Cosmic Rewind": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-25|Hollywood Studios|Star Wars: Rise of the Resistance": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-25|Magic Kingdom|Seven Dwarfs Mine Train": {
+    "available": true,
+    "price_amount": 1800,
+    "price_formatted": "$18.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-25|Magic Kingdom|TRON Lightcycle / Run": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-26|Animal Kingdom|Avatar Flight of Passage": {
+    "available": true,
+    "price_amount": 2000,
+    "price_formatted": "$20.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-26|EPCOT|Guardians of the Galaxy: Cosmic Rewind": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-26|Hollywood Studios|Star Wars: Rise of the Resistance": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-26|Magic Kingdom|Seven Dwarfs Mine Train": {
+    "available": false,
+    "price_amount": 1800,
+    "price_formatted": "$18.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-26|Magic Kingdom|TRON Lightcycle / Run": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-27|Animal Kingdom|Avatar Flight of Passage": {
+    "available": false,
+    "price_amount": 2000,
+    "price_formatted": "$20.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-27|EPCOT|Guardians of the Galaxy: Cosmic Rewind": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-27|Hollywood Studios|Star Wars: Rise of the Resistance": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-27|Magic Kingdom|Seven Dwarfs Mine Train": {
+    "available": false,
+    "price_amount": 1800,
+    "price_formatted": "$18.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-27|Magic Kingdom|TRON Lightcycle / Run": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-28|Animal Kingdom|Avatar Flight of Passage": {
+    "available": false,
+    "price_amount": 2000,
+    "price_formatted": "$20.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-28|EPCOT|Guardians of the Galaxy: Cosmic Rewind": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-28|Hollywood Studios|Star Wars: Rise of the Resistance": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-28|Magic Kingdom|Seven Dwarfs Mine Train": {
+    "available": false,
+    "price_amount": 1800,
+    "price_formatted": "$18.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-28|Magic Kingdom|TRON Lightcycle / Run": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-29|Animal Kingdom|Avatar Flight of Passage": {
+    "available": false,
+    "price_amount": 2000,
+    "price_formatted": "$20.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-29|EPCOT|Guardians of the Galaxy: Cosmic Rewind": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-29|Hollywood Studios|Star Wars: Rise of the Resistance": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-29|Magic Kingdom|Seven Dwarfs Mine Train": {
+    "available": false,
+    "price_amount": 1800,
+    "price_formatted": "$18.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  },
+  "2026-12-29|Magic Kingdom|TRON Lightcycle / Run": {
+    "available": false,
+    "price_amount": 2500,
+    "price_formatted": "$25.00",
+    "seen_at": "2026-12-26T12:20:21Z"
+  }
+}
